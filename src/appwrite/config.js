@@ -1,6 +1,6 @@
 import conf from "../conf/conf.js";
 
-import { Client,TablesDB, Storage, Query } from "appwrite";
+import { Client,TablesDB, Storage, Query, ID } from "appwrite";
 
 
 export class Service{
@@ -103,6 +103,46 @@ export class Service{
     }
 
     // file upload service
+
+    async uploadFile(file){
+        try {
+
+            return await this.bucket.createFile({
+                bucketId:conf.appwriteBucketId,
+                fileId:ID.unique(),
+                file
+            })
+            
+        } catch (error) {
+            console.log("Appwrite Service :: uploadFile :: error :",error)
+            return false;
+        }
+    }
+
+
+    async deleteFIle(fileId){
+        try {
+            await this.bucket.deleteFile({
+                bucketId:conf.appwriteBucketId,
+                fileId
+            })
+        } catch (error) {
+            console.log("Appwrite Service :: deleteFile :: error :",error)
+            return false;
+        }
+    }
+
+    async filePreview(fileId){
+        try {
+            return this.bucket.getFilePreview({
+                bucketId:conf.appwriteBucketId,
+                fileId
+            })
+        } catch (error) {
+            console.log("Appwrite Service :: filePreview :: error :",error)
+            return false;
+        }
+    }
 
 
 
